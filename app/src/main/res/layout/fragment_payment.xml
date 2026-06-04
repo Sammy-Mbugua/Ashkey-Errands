@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            android:text="Payment"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="@color/textPrimary" />
+
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            app:cardCornerRadius="14dp"
+            app:cardElevation="2dp"
+            app:strokeColor="@color/border"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Order Summary"
+                    android:textSize="13sp" android:textStyle="bold"
+                    android:textColor="@color/textPrimary" android:layout_marginBottom="14dp" />
+
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:paddingBottom="7dp">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:text="Service fee"
+                        android:textSize="13.5sp" android:textColor="@color/textPrimary" />
+                    <TextView android:id="@+id/tv_service_fee"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Ksh 350" android:textSize="13.5sp"
+                        android:textColor="@color/textPrimary" />
+                </LinearLayout>
+
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:paddingBottom="7dp">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:text="Delivery fee"
+                        android:textSize="13.5sp" android:textColor="@color/textPrimary" />
+                    <TextView android:id="@+id/tv_delivery_fee"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Ksh 80" android:textSize="13.5sp"
+                        android:textColor="@color/textPrimary" />
+                </LinearLayout>
+
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:paddingBottom="7dp">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:text="Platform fee"
+                        android:textSize="13.5sp" android:textColor="@color/textPrimary" />
+                    <TextView android:id="@+id/tv_platform_fee"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Ksh 20" android:textSize="13.5sp"
+                        android:textColor="@color/textPrimary" />
+                </LinearLayout>
+
+
+                <View android:layout_width="match_parent" android:layout_height="1.5dp"
+                    android:layout_marginTop="6dp" android:layout_marginBottom="12dp"
+                    android:background="@color/border" />
+
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:text="Total"
+                        android:textSize="15sp" android:textStyle="bold"
+                        android:textColor="@color/textPrimary" />
+                    <TextView android:id="@+id/tv_total"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Ksh 450" android:textSize="15sp" android:textStyle="bold"
+                        android:textColor="@color/teal" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            app:cardCornerRadius="14dp"
+            app:cardElevation="2dp"
+            app:strokeColor="@color/border"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Payment Method"
+                    android:textSize="13sp" android:textStyle="bold"
+                    android:textColor="@color/textPrimary" android:layout_marginBottom="14dp" />
+
+
+                <LinearLayout
+                    android:id="@+id/pay_opt_mpesa"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:padding="13dp"
+                    android:layout_marginBottom="9dp"
+                    android:background="@drawable/bg_payment_option"
+                    android:clickable="true"
+                    android:focusable="true">
+
+
+                    <TextView
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:background="@drawable/bg_mpesa_icon"
+                        android:text="M-PESA"
+                        android:textSize="7sp"
+                        android:textStyle="bold"
+                        android:textColor="#FFFFFF"
+                        android:gravity="center" />
+
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical"
+                        android:layout_marginStart="12dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="M-Pesa" android:textSize="13.5sp"
+                            android:textStyle="bold" android:textColor="@color/textPrimary" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Pay via STK Push"
+                            android:textSize="11sp" android:textColor="@color/textMuted" />
+                    </LinearLayout>
+
+                    <ImageView android:id="@+id/check_mpesa"
+                        android:layout_width="20dp" android:layout_height="20dp"
+                        android:src="@drawable/ic_check"
+                        android:visibility="gone"
+                        android:contentDescription="Selected" />
+                </LinearLayout>
+
+
+                <LinearLayout
+                    android:id="@+id/mpesa_form"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_marginBottom="9dp"
+                    android:visibility="gone">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="M-PESA NUMBER"
+                        android:textSize="10.5sp" android:textColor="@color/textMuted"
+                        android:textStyle="bold" android:letterSpacing="0.08"
+                        android:layout_marginBottom="6dp" />
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/et_mpesa_number"
+                            android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:hint="+254 7XX XXX XXX"
+                            android:textSize="14sp"
+                            android:inputType="phone" />
+                    </com.google.android.material.textfield.TextInputLayout>
+                </LinearLayout>
+
+
+                <LinearLayout
+                    android:id="@+id/pay_opt_card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:padding="13dp"
+                    android:background="@drawable/bg_payment_option"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <TextView
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:background="@drawable/bg_card_icon"
+                        android:text="💳"
+                        android:textSize="18sp"
+                        android:gravity="center" />
+
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical"
+                        android:layout_marginStart="12dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Card" android:textSize="13.5sp"
+                            android:textStyle="bold" android:textColor="@color/textPrimary" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Visa / Mastercard"
+                            android:textSize="11sp" android:textColor="@color/textMuted" />
+                    </LinearLayout>
+
+                    <ImageView android:id="@+id/check_card"
+                        android:layout_width="20dp" android:layout_height="20dp"
+                        android:src="@drawable/ic_check"
+                        android:visibility="gone"
+                        android:contentDescription="Selected" />
+                </LinearLayout>
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnBack"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Back" />
+
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_confirm_pay"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="Confirm AND Pay Ksh 400"
+            android:textSize="13.5sp"
+            android:textColor="#FFFFFF"
+            app:backgroundTint="@color/teal"
+            app:cornerRadius="11dp" />
+
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <dimen name="card_corner_radius">14dp</dimen>
+
+    <!-- Standard card padding -->
+    <dimen name="card_padding">16dp</dimen>
+
+    <!-- Screen horizontal padding -->
+    <dimen name="screen_padding">16dp</dimen>
+
+    <!-- Gap between cards -->
+    <dimen name="card_gap">14dp</dimen>
+
+    <!-- Service icon box size — .svc-ico { width:46px; height:46px } -->
+    <dimen name="service_icon_size">46dp</dimen>
+
+    <!-- Stat card value text size — .stat-val { font-size:22px } -->
+    <dimen name="stat_value_text_size">22sp</dimen>
+
+    <!-- Hero title size — .hero h2 { font-size:21px } -->
+    <dimen name="hero_title_size">21sp</dimen>
+
+    <!-- Primary button height -->
+    <dimen name="btn_height">56dp</dimen>
+
+    <!-- Avatar size (small, in lists) -->
+    <dimen name="avatar_size_small">34dp</dimen>
+
+    <!-- Avatar size (large, in profile) -->
+    <dimen name="avatar_size_large">72dp</dimen>
+
+    <!-- Tracker dot size -->
+    <dimen name="track_dot_size">34dp</dimen>
+
+    <!-- Bottom nav height -->
+    <dimen name="bottom_nav_height">56dp</dimen>
+
+    <!-- Header height -->
+    <dimen name="header_height">64dp</dimen>
+</resources>

@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            android:text="Admin Dashboard"
+            android:textSize="16sp" android:textStyle="bold"
+            android:textColor="@color/textPrimary" />
+
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginBottom="10dp">
+
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:layout_marginEnd="5dp"
+                app:cardCornerRadius="12dp" app:cardElevation="2dp"
+                app:cardBackgroundColor="#D6F0F4"
+                app:strokeColor="@color/border" app:strokeWidth="1dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:padding="14dp">
+                    <TextView android:id="@+id/stat_orders_today"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="142" android:textSize="22sp" android:textStyle="bold"
+                        android:textColor="@color/textPrimary" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Orders Today"
+                        android:textSize="11.5sp" android:textColor="@color/textMuted" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:layout_marginStart="5dp"
+                app:cardCornerRadius="12dp" app:cardElevation="2dp"
+                app:cardBackgroundColor="#FAECE7"
+                app:strokeColor="@color/border" app:strokeWidth="1dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:padding="14dp">
+                    <TextView android:id="@+id/stat_revenue"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Ksh 56,400" android:textSize="18sp" android:textStyle="bold"
+                        android:textColor="@color/textPrimary" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Today's Revenue"
+                        android:textSize="11.5sp" android:textColor="@color/textMuted" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginBottom="14dp">
+
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:layout_marginEnd="5dp"
+                app:cardCornerRadius="12dp" app:cardElevation="2dp"
+                app:strokeColor="@color/border" app:strokeWidth="1dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:padding="14dp">
+                    <TextView android:id="@+id/stat_active_riders"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="23" android:textSize="22sp" android:textStyle="bold"
+                        android:textColor="@color/textPrimary" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Active Riders"
+                        android:textSize="11.5sp" android:textColor="@color/textMuted" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:layout_marginStart="5dp"
+                app:cardCornerRadius="12dp" app:cardElevation="2dp"
+                app:strokeColor="@color/border" app:strokeWidth="1dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:padding="14dp">
+                    <TextView android:id="@+id/stat_completion_rate"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="97.2%" android:textSize="22sp" android:textStyle="bold"
+                        android:textColor="@color/textPrimary" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Completion Rate"
+                        android:textSize="11.5sp" android:textColor="@color/textMuted" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            app:cardCornerRadius="14dp"
+            app:cardElevation="2dp"
+            app:strokeColor="@color/border"
+            app:strokeWidth="1dp">
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="16dp">
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Live Orders"
+                    android:textSize="13sp" android:textStyle="bold"
+                    android:textColor="@color/textPrimary" android:layout_marginBottom="12dp" />
+
+                <!-- Column headers row -->
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:paddingBottom="8dp">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1.5" android:text="Order"
+                        android:textSize="10sp" android:textStyle="bold"
+                        android:textColor="@color/textMuted" android:textAllCaps="true" />
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="2" android:text="Customer"
+                        android:textSize="10sp" android:textStyle="bold"
+                        android:textColor="@color/textMuted" android:textAllCaps="true" />
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1.5" android:text="Status"
+                        android:textSize="10sp" android:textStyle="bold"
+                        android:textColor="@color/textMuted" android:textAllCaps="true" />
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1.5" android:text="Value"
+                        android:textSize="10sp" android:textStyle="bold"
+                        android:textColor="@color/textMuted" android:textAllCaps="true"
+                        android:gravity="end" />
+                </LinearLayout>
+
+                <View android:layout_width="match_parent" android:layout_height="1dp"
+                    android:background="@color/border" android:layout_marginBottom="4dp" />
+
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rv_live_orders"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:nestedScrollingEnabled="false" />
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="14dp"
+            app:cardElevation="2dp"
+            app:strokeColor="@color/border"
+            app:strokeWidth="1dp">
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="16dp">
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Quick Actions"
+                    android:textSize="13sp" android:textStyle="bold"
+                    android:textColor="@color/textPrimary" android:layout_marginBottom="12dp" />
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_auto_assign"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="6dp"
+                        android:text="Auto-Assign #AE-2049"
+                        android:textSize="12.5sp"
+                        android:textColor="#FFFFFF"
+                        app:backgroundTint="@color/teal"
+                        app:cornerRadius="11dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_alert_riders"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="6dp"
+                        android:text="Alert All Riders"
+                        android:textSize="12.5sp"
+                        android:textColor="@color/teal"
+                        app:backgroundTint="@android:color/transparent"
+                        app:strokeColor="@color/teal"
+                        app:strokeWidth="2dp"
+                        app:cornerRadius="11dp" />
+
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+    </LinearLayout>
+</ScrollView>

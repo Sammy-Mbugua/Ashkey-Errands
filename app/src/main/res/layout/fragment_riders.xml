@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/background"
+    android:padding="16dp">
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginBottom="14dp"
+        android:text="Rider Management"
+        android:textSize="16sp" android:textStyle="bold"
+        android:textColor="@color/textPrimary" />
+
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardCornerRadius="14dp"
+        app:cardElevation="2dp"
+        app:strokeColor="@color/border"
+        app:strokeWidth="1dp">
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="8dp">
+
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:paddingStart="12dp"
+                android:paddingEnd="12dp" android:paddingBottom="8dp">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="3" android:text="RIDER"
+                    android:textSize="10sp" android:textStyle="bold"
+                    android:textColor="@color/textMuted" android:textAllCaps="true" />
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="2" android:text="STATUS"
+                    android:textSize="10sp" android:textStyle="bold"
+                    android:textColor="@color/textMuted" android:textAllCaps="true" />
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="ORDERS"
+                    android:textSize="10sp" android:textStyle="bold"
+                    android:textColor="@color/textMuted" android:textAllCaps="true"
+                    android:gravity="center" />
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1.5" android:text="RATING"
+                    android:textSize="10sp" android:textStyle="bold"
+                    android:textColor="@color/textMuted" android:textAllCaps="true"
+                    android:gravity="center" />
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="2" android:text="EARNED"
+                    android:textSize="10sp" android:textStyle="bold"
+                    android:textColor="@color/textMuted" android:textAllCaps="true"
+                    android:gravity="end" />
+            </LinearLayout>
+
+            <View android:layout_width="match_parent" android:layout_height="1dp"
+                android:background="@color/border" />
+
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rv_riders"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false" />
+
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+</LinearLayout>

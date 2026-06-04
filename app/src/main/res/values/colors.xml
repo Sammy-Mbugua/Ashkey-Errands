@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ===== PRIMARY BRAND: Teal ===== -->
+    <color name="teal">#0F7A8C</color>
+    <color name="tealLight">#D6F0F4</color>
+    <color name="tealDark">#064E5A</color>
+    <color name="tealMid">#1a9aaf</color>
+    <color name="tealBg">#EEF6F8</color>
+
+    <!-- ===== ACCENT: Orange ===== -->
+    <color name="orange">#E8640A</color>
+    <color name="orangeLight">#FAECE7</color>
+    <color name="orangeDark">#4A1B0C</color>
+    <color name="orangeMid">#f07b2a</color>
+
+    <!-- ===== SURFACES ===== -->
+    <color name="background">#F2F7F9</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="border">#daeaed</color>
+    <color name="borderLight">#f2f8fa</color>
+    <color name="divider">#f4f4f4</color>
+
+    <!-- ===== TEXT ===== -->
+    <color name="textPrimary">#0d2b31</color>
+    <color name="textMuted">#6b8a90</color>
+
+    <!-- ===== STATUS BADGES ===== -->
+    <!-- Success (Delivered / Done) -->
+    <color name="badgeSuccessBg">#e3f5e6</color>
+    <color name="badgeSuccessText">#1e7a2c</color>
+    <color name="badgeErrorBg">#FDECEA</color>
+    <color name="badgeErrorText">#D93025</color>
+    <!-- Warning (In Transit / New!) -->
+    <color name="badgeWarningBg">#fff3e0</color>
+    <color name="badgeWarningText">#b35a00</color>
+    <!-- Info (Parcel type, Premium Member) -->
+    <color name="badgeInfoBg">@color/tealLight</color>
+    <color name="badgeInfoText">@color/tealDark</color>
+    <!-- Orange (Pending) -->
+    <color name="badgeOrangeBg">@color/orangeLight</color>
+    <color name="badgeOrangeText">@color/orangeDark</color>
+
+    <!-- ===== STATUS DOTS ===== -->
+    <color name="dotGreen">#4caf50</color>
+    <color name="dotOrange">@color/orange</color>
+    <color name="dotGray">#b0bec5</color>
+
+    <!-- ===== BOTTOM NAV ===== -->
+    <color name="navActive">@color/teal</color>
+    <color name="navInactive">@color/textMuted</color>
+
+    <!-- ===== MPESA ===== -->
+    <color name="mpesaGreen">#00c300</color>
+
+    <!-- ===== CARD ICON BACKGROUNDS ===== -->
+    <color name="cardIconBlueBg">#e8f0fe</color>
+    <color name="cardIconGreenBg">#e8f5e9</color>
+</resources>
+

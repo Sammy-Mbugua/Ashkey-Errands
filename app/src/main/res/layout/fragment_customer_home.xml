@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:scrollbars="none"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_hero_gradient"
+            android:padding="22dp"
+            android:layout_marginBottom="14dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Your Errands,\nDone Fast ⚡"
+                android:textSize="21sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:lineSpacingMultiplier="1.2" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Groceries, deliveries, queues &amp; more —\nsorted in minutes."
+                android:textSize="13sp"
+                android:textColor="#DDFFFFFF" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_hero_cta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:text="place an Errand"
+                android:textSize="13sp"
+                android:textColor="#FFFFFF"
+                app:backgroundTint="@color/orange"
+                app:cornerRadius="10dp" />
+        </LinearLayout>
+
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            app:cardCornerRadius="14dp"
+            app:cardElevation="2dp"
+            app:strokeColor="@color/border"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:padding="8dp">
+
+
+                <LinearLayout android:id="@+id/btn_svc_grocery"
+                    android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:orientation="vertical"
+                    android:gravity="center" android:padding="8dp"
+                    android:clickable="true" android:focusable="true"
+                    android:background="?attr/selectableItemBackgroundBorderless">
+                    <ImageView android:layout_width="46dp" android:layout_height="46dp"
+                        android:background="@drawable/bg_service_icon"
+                        android:src="@drawable/ic_grocery" android:padding="12dp"
+                        android:contentDescription="Grocery" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp" android:text="grocery"
+                        android:textSize="10.5sp" android:textColor="@color/textPrimary"
+                        android:gravity="center" />
+                </LinearLayout>
+
+
+                <LinearLayout android:id="@+id/btn_svc_delivery"
+                    android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:orientation="vertical"
+                    android:gravity="center" android:padding="8dp"
+                    android:clickable="true" android:focusable="true"
+                    android:background="?attr/selectableItemBackgroundBorderless">
+                    <ImageView android:layout_width="46dp" android:layout_height="46dp"
+                        android:background="@drawable/bg_service_icon"
+                        android:src="@drawable/ic_parcel" android:padding="12dp"
+                        android:contentDescription="Delivery" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp" android:text="parcels"
+                        android:textSize="10.5sp" android:textColor="@color/textPrimary"
+                        android:gravity="center" />
+                </LinearLayout>
+
+
+                <LinearLayout android:id="@+id/btn_svc_shopping"
+                    android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:orientation="vertical"
+                    android:gravity="center" android:padding="8dp"
+                    android:clickable="true" android:focusable="true"
+                    android:background="?attr/selectableItemBackgroundBorderless">
+                    <ImageView android:layout_width="46dp" android:layout_height="46dp"
+                        android:background="@drawable/bg_service_icon"
+                        android:src="@drawable/ic_shopping" android:padding="12dp"
+                        android:contentDescription="Shopping" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp" android:text="shopping"
+                        android:textSize="10.5sp" android:textColor="@color/textPrimary"
+                        android:gravity="center" />
+                </LinearLayout>
+
+
+                <LinearLayout android:id="@+id/btn_svc_queue"
+                    android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:orientation="vertical"
+                    android:gravity="center" android:padding="8dp"
+                    android:clickable="true" android:focusable="true"
+                    android:background="?attr/selectableItemBackgroundBorderless">
+                    <ImageView android:layout_width="46dp" android:layout_height="46dp"
+                        android:background="@drawable/bg_service_icon"
+                        android:src="@drawable/ic_queue" android:padding="12dp"
+                        android:contentDescription="Queue" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp" android:text="queue"
+                        android:textSize="10.5sp" android:textColor="@color/textPrimary"
+                        android:gravity="center" />
+                </LinearLayout>
+
+
+                <LinearLayout android:id="@+id/btn_svc_more"
+                    android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:orientation="vertical"
+                    android:gravity="center" android:padding="8dp"
+                    android:clickable="true" android:focusable="true"
+                    android:background="?attr/selectableItemBackgroundBorderless">
+                    <ImageView android:layout_width="46dp" android:layout_height="46dp"
+                        android:background="@drawable/bg_service_icon"
+                        android:src="@drawable/ic_more" android:padding="12dp"
+                        android:contentDescription="More" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp" android:text="services"
+                        android:textSize="10.5sp" android:textColor="@color/textPrimary"
+                        android:gravity="center" />
+                </LinearLayout>
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:text="Recent Orders"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:textColor="@color/textPrimary" />
+
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_recent_orders"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:nestedScrollingEnabled="false" />
+
+    </LinearLayout>
+</ScrollView>

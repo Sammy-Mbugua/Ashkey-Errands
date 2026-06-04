@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    FILE: app/src/main/AndroidManifest.xml
+    PURPOSE: Registers the app with the Android OS.
+    Declares:
+      - Package name and application metadata
+      - MainActivity as the launcher entry point
+      - Required permissions (internet for future API calls)
+      - Theme applied to the whole app
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.ashkey.errands">
+
+    <!-- Internet permission — needed for future Retrofit API calls and Google Maps -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Fine location — needed for live tracking / rider GPS -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="Ashkey Errands"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.AshkeyErrands">
+
+        <!--
+            MainActivity is the ONLY Activity.
+            All screens are Fragments loaded inside it.
+            The intent-filter makes it the launcher Activity
+            (the screen that opens when the app icon is tapped).
+        -->
+        <activity
+            android:name="com.ashkey.errands.MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+    </application>
+</manifest>

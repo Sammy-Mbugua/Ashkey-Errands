@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- HEADER -->
+        <TextView
+            android:id="@+id/tvOrderId"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="#AE-2048"
+            android:textStyle="bold"
+            android:textColor="@color/teal"
+            android:layout_marginBottom="10dp"/>
+
+        <!-- MAP -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="170dp"
+            android:gravity="center"
+            android:background="@drawable/bg_map_placeholder"
+            android:orientation="vertical"
+            android:layout_marginBottom="14dp">
+
+            <TextView
+                android:id="@+id/mapPin"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="📍"
+                android:textSize="36sp"/>
+
+        </LinearLayout>
+
+        <!-- ORDER INFO -->
+        <TextView
+            android:id="@+id/tvDistance"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="3.2 km"/>
+
+        <TextView
+            android:id="@+id/tvRider"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="John Rider"/>
+
+        <TextView
+            android:id="@+id/tvServiceType"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Delivery"/>
+
+        <TextView
+            android:id="@+id/tvRoute"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Athi River → Nairobi"/>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnAccept"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Accept Order"
+            app:cornerRadius="10dp"
+            android:layout_marginTop="12dp"/>
+
+        <!-- TRACK DOT (IMPORTANT FOR ANIMATION) -->
+        <View
+            android:id="@+id/trackDotCurrent"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:background="@drawable/bg_track_dot_current"
+            android:layout_marginTop="20dp"/>
+
+    </LinearLayout>
+</ScrollView>

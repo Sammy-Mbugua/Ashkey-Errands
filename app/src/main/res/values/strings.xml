@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Ashkey Errands</string>
+    <string name="tagline">Too Busy? Tuma Ashkey</string>
+
+
+    <string name="role_customer">Customer</string>
+    <string name="role_driver">Driver</string>
+    <string name="role_admin">Admin</string>
+
+
+    <string name="nav_home">Home</string>
+    <string name="nav_order">New Errand</string>
+    <string name="nav_track">Track</string>
+    <string name="nav_profile">Profile</string>
+
+
+    <string name="nav_earnings">Earnings</string>
+
+
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_riders">Riders</string>
+
+
+    <string name="hero_title">What do you\nneed today?</string>
+
+    <string name="hero_subtitle">Pick-up, delivery, shopping &amp; more — handled for you</string>
+
+    <string name="hero_cta">Place an Errand →</string>
+
+
+    <string name="svc_grocery">Groceries</string>
+    <string name="svc_delivery">Parcels</string>
+    <string name="svc_shopping">Shopping</string>
+    <string name="svc_queue">Queue</string>
+    <string name="svc_more">Services</string>
+
+
+    <string-array name="service_options">
+        <item>🛒 Groceries</item>
+        <item>🛍️ Shopping</item>
+        <item>📦 Parcels</item>
+        <item>👥 Queue / Waiting</item>
+        <item>⚙️ Other Services</item>
+    </string-array>
+
+
+    <string name="form_service_type">Service Type</string>
+    <string name="form_pickup">Pickup Location</string>
+    <string name="form_dropoff">Delivery / Destination</string>
+    <string name="form_date">Date</string>
+    <string name="form_time">Time</string>
+    <string name="form_notes">Special Instructions</string>
+    <string name="hint_pickup">Enter pickup address…</string>
+    <string name="hint_dropoff">Enter destination…</string>
+    <string name="hint_notes">Any notes for the rider…</string>
+    <string name="screen_new_errand">New Errand</string>
+    <string name="screen_new_errand_sub">Tell us what you need</string>
+    <string name="btn_continue_payment">Continue to Payment →</string>
+
+
+    <string name="cost_base_fee">Base fee</string>
+    <string name="cost_distance">Distance (est. 4.2km)</string>
+    <string name="cost_service_fee">Service fee</string>
+    <string name="cost_total">Total</string>
+
+
+    <string name="screen_payment">Payment</string>
+    <string name="screen_payment_sub">Choose how to pay</string>
+    <string name="payment_amount_due">Amount Due</string>
+    <string name="payment_mpesa_name">M-Pesa</string>
+    <string name="payment_mpesa_sub">STK Push to your phone</string>
+    <string name="payment_card_name">Visa / Mastercard</string>
+    <string name="payment_card_sub">Secure card payment</string>
+    <string name="payment_cash_name">Cash on Delivery</string>
+    <string name="payment_cash_sub">Pay when errand is done</string>
+    <string name="payment_mpesa_label">M-Pesa Phone Number</string>
+    <string name="hint_mpesa">07XXXXXXXX</string>
+    <string name="btn_confirm_order">Confirm &amp; Pay Ksh 400</string>
+
+
+    <string name="screen_track">Track Your Errand</string>
+    <string name="track_subtitle">Order #AE-2048 · Groceries</string>
+    <string name="map_gps_label">📍 Live GPS Tracking Active</string>
+    <string name="map_distance">Rider is 1.2km away · ETA 8 min</string>
+    <string name="step_confirmed">Order Confirmed</string>
+    <string name="step_confirmed_sub">2:45 PM — Payment received</string>
+    <string name="step_assigned">Rider Assigned</string>
+    <string name="step_assigned_sub">2:47 PM — Brian K. accepted</string>
+    <string name="step_pickup">On the way to pickup</string>
+    <string name="step_pickup_sub">ETA 8 min · Sarit Centre</string>
+    <string name="step_enroute">En route to you</string>
+    <string name="step_enroute_sub">Pending</string>
+    <string name="step_delivered">Delivered!</string>
+    <string name="step_delivered_sub">Pending</string>
+    <string name="btn_call_rider">📞 Call</string>
+
+
+    <string name="badge_premium">Premium Member</string>
+    <string name="saved_home">🏠  Home — Kilimani, Nairobi</string>
+    <string name="saved_office">💼  Office — Upper Hill, Nairobi</string>
+    <string name="saved_add">➕  Add new location</string>
+    <string name="stat_total_errands">Total Errands</string>
+    <string name="stat_total_spent">Total Spent</string>
+    <string name="stat_rating">Your Rating</string>
+    <string name="stat_active_orders">Active Orders</string>
+
+
+    <string name="drv_greeting">Hello, Brian 👋</string>
+    <string name="drv_greeting_sub">You\'re online and ready</string>
+    <string name="drv_status_online">Online</string>
+    <string name="drv_status_offline">Offline</string>
+    <string name="drv_incoming_orders">Incoming Orders</string>
+    <string name="stat_todays_earnings">Today\'s Earnings</string>
+    <string name="stat_completed_today">Completed Today</string>
+    <string name="stat_pending_orders">Pending Orders</string>
+    <string name="btn_accept">✓ Accept</string>
+    <string name="btn_decline">Decline</string>
+
+
+    <string name="earnings_weekly_total">Ksh 12,350</string>
+    <string name="earnings_week_period">This week (Mon–Sat)</string>
+    <string name="earnings_daily_label">Daily Breakdown</string>
+    <string name="btn_withdraw">Withdraw to M-Pesa</string>
+
+
+    <string name="admin_dashboard">Admin Dashboard</string>
+    <string name="live_orders">Live Orders</string>
+    <string name="quick_actions">Quick Actions</string>
+    <string name="btn_auto_assign">Auto-Assign #AE-2049</string>
+    <string name="btn_alert_riders">Alert All Riders</string>
+    <string name="stat_orders_today">Orders Today</string>
+    <string name="stat_revenue">Today\'s Revenue</string>
+    <string name="stat_active_riders">Active Riders</string>
+    <string name="stat_completion">Completion Rate</string>
+
+
+    <string name="rider_management">Rider Management</string>
+    <string name="col_rider">Rider</string>
+    <string name="col_status">Status</string>
+    <string name="col_orders">Orders</string>
+    <string name="col_rating">Rating</string>
+    <string name="col_earnings">Earnings</string>
+
+
+    <string name="toast_order_placed">✅ Order placed! M-Pesa STK push sent.</string>
+    <string name="toast_address_empty">Please enter a delivery address! 📍</string>
+    <string name="toast_withdraw">Withdrawal of Ksh 12,350 sent via M-Pesa! ✅</string>
+    <string name="toast_accept_2048">Order #AE-2048 accepted! Navigate to pickup.</string>
+    <string name="toast_decline_2048">Order #AE-2048 declined.</string>
+    <string name="toast_accept_2049">Order #AE-2049 accepted! Navigate to pickup.</string>
+    <string name="toast_decline_2049">Order #AE-2049 declined.</string>
+    <string name="toast_auto_assign">Rider AE-2049 auto-assigned to Ali H. ✅</string>
+    <string name="toast_alert_riders">SMS alerts sent to all active riders. 📲</string>
+</resources>

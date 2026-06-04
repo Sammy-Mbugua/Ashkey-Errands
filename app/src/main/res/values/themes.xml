@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.AshkeyErrands" parent="Theme.Material3.Light.NoActionBar">
+        <!-- Primary brand teal -->
+        <item name="colorPrimary">@color/teal</item>
+        <item name="colorPrimaryVariant">@color/tealDark</item>
+        <item name="colorOnPrimary">@color/surface</item>
+
+        <!-- Orange as secondary accent -->
+        <item name="colorSecondary">@color/orange</item>
+        <item name="colorOnSecondary">@color/surface</item>
+
+        <!-- App background -->
+        <item name="android:windowBackground">@color/background</item>
+        <item name="colorSurface">@color/surface</item>
+
+        <!-- Status bar matches header -->
+        <item name="android:statusBarColor">@color/surface</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>
