@@ -1,7 +1,9 @@
 package com.ashkey.errands.ui.customer
 
 import android.os.Bundle
-import android.view.*
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import com.ashkey.errands.R
@@ -27,7 +29,6 @@ class CustomerFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // Start screen
         if (savedInstanceState == null) {
             showScreen(CustScreen.HOME)
         }
@@ -36,7 +37,7 @@ class CustomerFragment : Fragment() {
     }
 
     // =========================================================
-    // NAVIGATION HELPERS (FIXED)
+    // NAVIGATION HELPERS
     // =========================================================
 
     fun navigateToOrder(type: ServiceType) {
@@ -63,11 +64,11 @@ class CustomerFragment : Fragment() {
     fun showScreen(screen: CustScreen): Boolean {
         if (_binding == null) return false
 
-        val fragment = when (screen) {
-            CustScreen.HOME -> CustomerHomeFragment()
-            CustScreen.ORDER -> OrderFragment()
+        val fragment: Fragment = when (screen) {
+            CustScreen.HOME    -> CustomerHomeFragment()
+            CustScreen.ORDER   -> OrderFragment()
             CustScreen.PAYMENT -> PaymentFragment()
-            CustScreen.TRACK -> TrackFragment()
+            CustScreen.TRACK   -> TrackFragment()
             CustScreen.PROFILE -> ProfileFragment()
         }
 
@@ -87,28 +88,28 @@ class CustomerFragment : Fragment() {
     private fun setupBottomNav() {
         binding.bottomNav.setOnItemSelectedListener { item ->
             when (item.itemId) {
-                R.id.nav_home -> showScreen(CustScreen.HOME)
-                R.id.nav_order -> showScreen(CustScreen.ORDER)
-                R.id.nav_track -> showScreen(CustScreen.TRACK)
+                R.id.nav_home    -> showScreen(CustScreen.HOME)
+                R.id.nav_order   -> showScreen(CustScreen.ORDER)
+                R.id.nav_track   -> showScreen(CustScreen.TRACK)
                 R.id.nav_profile -> showScreen(CustScreen.PROFILE)
-                else -> false
+                else             -> false
             }
         }
     }
 
     private fun updateBottomNav(screen: CustScreen) {
-        val tabId = when (screen) {
-            CustScreen.HOME -> R.id.nav_home
-            CustScreen.ORDER -> R.id.nav_order
-            CustScreen.TRACK -> R.id.nav_track
+        val tabId: Int? = when (screen) {
+            CustScreen.HOME    -> R.id.nav_home
+            CustScreen.ORDER   -> R.id.nav_order
+            CustScreen.TRACK   -> R.id.nav_track
             CustScreen.PROFILE -> R.id.nav_profile
             CustScreen.PAYMENT -> null
         }
 
-        tabId?.let {
+        tabId?.let { id ->
             binding.bottomNav.post {
                 if (_binding != null) {
-                    binding.bottomNav.selectedItemId = it
+                    binding.bottomNav.selectedItemId = id
                 }
             }
         }
