@@ -1,9 +1,17 @@
 package com.ashkey.errands.ui.driver
 
+// ============================================================
+// FILE: ui/driver/DrvHomeFragment.kt  (UPDATED)
+// PURPOSE: Observes DriverViewModel for real pending assignments
+//          and wires Accept/Decline to the API.
+// ============================================================
+
 import android.os.Bundle
 import android.view.*
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.ashkey.errands.data.remote.dto.AssignmentDto
 import com.ashkey.errands.databinding.FragmentDrvHomeBinding
 import com.ashkey.errands.utils.showToast
 
@@ -12,7 +20,11 @@ class DrvHomeFragment : Fragment() {
     private var _binding: FragmentDrvHomeBinding? = null
     private val binding get() = _binding!!
 
-    private var isOnline = true
+    // Share ViewModel with parent DriverFragment
+    private val vm: DriverViewModel by viewModels({ requireParentFragment() })
+
+    // Adapter that now receives AssignmentDto list
+    private lateinit var assignmentAdapter: AssignmentAdapter
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -28,45 +40,44 @@ class DrvHomeFragment : Fragment() {
 
         setupRecycler()
         setupSwitch()
-        updateUI()
+        observeViewModel()
     }
 
     private fun setupRecycler() {
-        binding.rvAvailableOrders.layoutManager =
-            LinearLayoutManager(requireContext())
-
-        // FIXED CLASS NAME
-        binding.rvAvailableOrders.adapter =
-            AvailableOrderAdapter(
-                orders = emptyList(),
-                onAccept = {
-                    showToast("Order accepted ✅")
-                },
-                onDecline = {
-                    showToast("Order declined ❌")
-                }
-            )
+        assignmentAdapter = AssignmentAdapter(
+            onAccept  = { assignment -> vm.acceptAssignment(assignment.id) },
+            onDecline = { assignment -> vm.declineAssignment(assignment.id) }
+        )
+        binding.rvAvailableOrders.layoutManager = LinearLayoutManager(requireContext())
+        binding.rvAvailableOrders.adapter = assignmentAdapter
     }
 
     private fun setupSwitch() {
         binding.switchOnline.setOnCheckedChangeListener { _, isChecked ->
-            isOnline = isChecked
-            updateUI()
+            vm.setOnlineStatus(isChecked)
+            updateStatusUI(isChecked)
         }
     }
 
-    private fun updateUI() {
-        if (!isAdded || _binding == null) return
-
-        if (isOnline) {
-            binding.tvOnlineStatus.text = "Online"
-            binding.tvOfflineMessage.visibility = View.GONE
-            binding.rvAvailableOrders.visibility = View.VISIBLE
-        } else {
-            binding.tvOnlineStatus.text = "Offline"
-            binding.tvOfflineMessage.visibility = View.VISIBLE
-            binding.rvAvailableOrders.visibility = View.GONE
+    private fun observeViewModel() {
+        vm.pendingAssignments.observe(viewLifecycleOwner) { assignments ->
+            assignmentAdapter.submitList(assignments)
+            updateStatusUI(vm.isOnline.value ?: false)
         }
+
+        vm.error.observe(viewLifecycleOwner) { msg ->
+            msg?.let {
+                showToast(it)
+                vm.clearError()
+            }
+        }
+    }
+
+    private fun updateStatusUI(online: Boolean) {
+        if (_binding == null) return
+        binding.tvOnlineStatus.text = if (online) "Online" else "Offline"
+        binding.tvOfflineMessage.visibility = if (online) View.GONE else View.VISIBLE
+        binding.rvAvailableOrders.visibility = if (online) View.VISIBLE else View.GONE
     }
 
     override fun onDestroyView() {

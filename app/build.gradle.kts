@@ -1,3 +1,9 @@
+// ============================================================
+// FILE: app/build.gradle.kts  (UPDATED)
+// PURPOSE: Adds Retrofit 2, OkHttp 4, Gson, and coroutine deps.
+//          All existing deps are preserved unchanged.
+// ============================================================
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -30,7 +36,6 @@ android {
         jvmTarget = "17"
     }
 
-    // ⚠️ Keep only if plugin doesn't auto-handle it
     composeOptions {
         kotlinCompilerExtensionVersion = "1.5.14"
     }
@@ -38,6 +43,7 @@ android {
 
 dependencies {
 
+    // ── Existing dependencies (unchanged) ────────────────────
     implementation("androidx.appcompat:appcompat:1.6.1")
     implementation("com.google.android.material:material:1.11.0")
     implementation("androidx.constraintlayout:constraintlayout:2.1.4")
@@ -53,17 +59,20 @@ dependencies {
 
     // Compose BOM
     implementation(platform("androidx.compose:compose-bom:2024.10.00"))
-
-    // Compose UI
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.ui:ui-graphics")
     implementation("androidx.compose.ui:ui-tooling-preview")
     implementation("androidx.compose.material3:material3")
-
-    // Activity Compose
     implementation("androidx.activity:activity-compose:1.9.0")
-
     debugImplementation("androidx.compose.ui:ui-tooling")
 
+    // ── NEW: Networking ───────────────────────────────────────
+    implementation("com.squareup.retrofit2:retrofit:2.9.0")
+    implementation("com.squareup.retrofit2:converter-gson:2.9.0")
+    implementation("com.squareup.okhttp3:okhttp:4.12.0")
+    implementation("com.squareup.okhttp3:logging-interceptor:4.12.0")
+    implementation("com.google.code.gson:gson:2.10.1")
+
+    // ── Test ──────────────────────────────────────────────────
     androidTestImplementation("androidx.test.espresso:espresso-core:3.5.1")
 }

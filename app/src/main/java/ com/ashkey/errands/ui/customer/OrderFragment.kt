@@ -1,19 +1,11 @@
 package com.ashkey.errands.ui.customer
 
 // ============================================================
-// FILE: ui/customer/OrderFragment.kt
-// PURPOSE: The "Place an Order" form screen.
-//          Contains: service selector, pickup/dropoff inputs,
-//          date/time picker, notes field, price preview.
-//          "Proceed to Payment" validates input then goes to
-//          PaymentFragment.
-//
-// KEY CONCEPT — Fragment Arguments:
-//   Data is passed to Fragments via Bundle arguments, NOT via
-//   constructor parameters (Android may recreate Fragments and
-//   would lose constructor params). Use companion object newInstance().
+// FILE: ui/customer/OrderFragment.kt  (UPDATED)
+// PURPOSE: Submits a real CreateRideRequest to the backend.
+//          Uses hardcoded Nairobi CBD coords as pickup default —
+//          replace with a LocationProvider when GPS is ready.
 // ============================================================
-
 
 import android.app.DatePickerDialog
 import android.app.TimePickerDialog
@@ -40,18 +32,15 @@ class OrderFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // Back button — onclick="showCust('cust-home',0)"
         b.btnBack.setOnClickListener {
             (parentFragment as CustomerFragment).showScreen(CustomerFragment.CustScreen.HOME)
         }
 
-        // Service type spinner — 5 options matching the HTML <select>
-        val services = listOf("🛒 Groceries", "🛍️ Shopping", "📦 Parcels",
-            "👥 Queue / Waiting", "⚙️ Other Services")
+        // Service type spinner
+        val services = listOf("🛒 Groceries", "🛍️ Shopping", "📦 Parcels", "👥 Queue / Waiting", "⚙️ Other Services")
         b.spinnerServiceType.adapter = ArrayAdapter(
-            requireContext(), android.R.layout.simple_spinner_dropdown_item, services)
-
-        // Pre-select from ViewModel (set when user tapped a service icon)
+            requireContext(), android.R.layout.simple_spinner_dropdown_item, services
+        )
         val selectedIdx = when (vm.selectedService.value) {
             com.ashkey.errands.data.model.ServiceType.GROCERY  -> 0
             com.ashkey.errands.data.model.ServiceType.SHOPPING -> 1
@@ -61,51 +50,80 @@ class OrderFragment : Fragment() {
         }
         b.spinnerServiceType.setSelection(selectedIdx)
 
-        // Pre-fill pickup — HTML: value="Sarit Centre, Westlands"
+        // Pickup pre-fill
         b.etPickupAddress.setText(vm.pickup.value?.ifEmpty { "Sarit Centre, Westlands" })
 
-        // Pre-fill today's date — document.getElementById('order-date').value = new Date()...
+        // Date / time
         val cal = Calendar.getInstance()
-        val today = "%04d-%02d-%02d".format(
-            cal.get(Calendar.YEAR), cal.get(Calendar.MONTH) + 1, cal.get(Calendar.DAY_OF_MONTH))
-        b.etOrderDate.setText(today)
+        b.etOrderDate.setText("%04d-%02d-%02d".format(
+            cal.get(Calendar.YEAR), cal.get(Calendar.MONTH) + 1, cal.get(Calendar.DAY_OF_MONTH)))
         b.etOrderTime.setText("14:00")
 
-        // Date picker dialog on tap
         b.etOrderDate.setOnClickListener {
             val c2 = Calendar.getInstance()
             DatePickerDialog(requireContext(), { _, y, m, d ->
                 b.etOrderDate.setText("%04d-%02d-%02d".format(y, m + 1, d))
             }, c2.get(Calendar.YEAR), c2.get(Calendar.MONTH), c2.get(Calendar.DAY_OF_MONTH)).show()
         }
-
-        // Time picker dialog on tap
         b.etOrderTime.setOnClickListener {
             TimePickerDialog(requireContext(), { _, h, min ->
                 b.etOrderTime.setText("%02d:%02d".format(h, min))
             }, 14, 0, true).show()
         }
 
-        // Restore dropoff if already typed
-        if (vm.dropoff.value?.isNotEmpty() == true) {
-            b.etDropoffAddress.setText(vm.dropoff.value)
+        if (vm.dropoff.value?.isNotEmpty() == true) b.etDropoffAddress.setText(vm.dropoff.value)
+
+        // Observe loading / error / success
+        vm.loading.observe(viewLifecycleOwner) { loading ->
+            b.btnProceedToPayment.isEnabled = !loading
+            b.btnProceedToPayment.text = if (loading) "Please wait…" else "Proceed to Payment →"
         }
 
-        // "Continue to Payment" — goToPayment() in HTML
+        vm.error.observe(viewLifecycleOwner) { msg ->
+            msg?.let { showToast(it); vm.clearError() }
+        }
+
+        vm.activeRequest.observe(viewLifecycleOwner) { request ->
+            request ?: return@observe
+            // Request created successfully → navigate to payment
+            (parentFragment as CustomerFragment).navigateToPayment()
+        }
+
+        // Submit
         b.btnProceedToPayment.setOnClickListener {
             val dropoff = b.etDropoffAddress.text.toString().trim()
+            val pickup  = b.etPickupAddress.text.toString().trim()
+            val notes   = b.etNotes?.text?.toString()?.trim()
+
             if (dropoff.isEmpty()) {
                 showToast("Please enter a delivery address! 📍")
                 b.etDropoffAddress.error = "Required"
                 return@setOnClickListener
             }
-            // Save values to ViewModel so PaymentFragment can read them
-            vm.setPickup(b.etPickupAddress.text.toString().trim())
+
+            vm.setPickup(pickup)
             vm.setDropoff(dropoff)
-            (parentFragment as CustomerFragment).navigateToPayment()
+
+            // Determine request type from spinner
+            val requestType = when (b.spinnerServiceType.selectedItemPosition) {
+                2 -> "delivery"   // Parcels = delivery
+                else -> "ride"
+            }
+
+            // Nairobi CBD coordinates as default pickup
+            // TODO: integrate GPS / map picker to get real coords
+            vm.createRequest(
+                type           = requestType,
+                pickupLat      = -1.286389,
+                pickupLon      = 36.817223,
+                pickupAddress  = pickup.ifEmpty { "Nairobi CBD" },
+                dropoffLat     = -1.300000,   // placeholder — use geocoder / map pick
+                dropoffLon     = 36.820000,
+                dropoffAddress = dropoff,
+                notes          = notes
+            )
         }
     }
 
     override fun onDestroyView() { super.onDestroyView(); _b = null }
 }
-
